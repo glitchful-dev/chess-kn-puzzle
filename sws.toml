@@ -15,6 +15,8 @@ cache-control-headers = false
 [[advanced.headers]]
 source = "**"
 [advanced.headers.headers]
+# glitchful.dev reads the preview tags in index.html to show this site.
+Access-Control-Allow-Origin = "*"
 Cache-Control = "no-cache"
 X-Content-Type-Options = "nosniff"
 
@@ -22,3 +24,9 @@ X-Content-Type-Options = "nosniff"
 source = "/healthz"
 [advanced.headers.headers]
 Content-Type = "text/plain; charset=utf-8"
+
+# The social preview. Its address in index.html changes with its content (?v=).
+[[advanced.headers]]
+source = "/og.*"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"
