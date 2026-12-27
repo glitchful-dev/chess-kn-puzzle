@@ -25,8 +25,10 @@ source = "/healthz"
 [advanced.headers.headers]
 Content-Type = "text/plain; charset=utf-8"
 
-# The social preview. Its address in index.html changes with its content (?v=).
+# The social preview.
+# Short, although the address has a version: while a new version rolls out, an old server can answer it, and
+# Cloudflare would keep that answer for as long as this says.
 [[advanced.headers]]
 source = "/og.*"
 [advanced.headers.headers]
-Cache-Control = "public, max-age=31536000, immutable"
+Cache-Control = "public, max-age=300"
