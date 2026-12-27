@@ -4,7 +4,7 @@ A queen sits on D5. Starting on H8, move a knight to every square she doesn't at
 H8 to A8, then H7 to A7, and on down to A1. Never land on an attacked square, and leave the
 queen alone. The fewest moves that solve it (par) is 158.
 
-Live at **https://chess-kn-puzzle.glitchful.dev** once home-lab pins an image (see Deploy).
+Live at **https://chess-kn-puzzle.glitchful.dev**.
 
 ## UI
 
@@ -37,13 +37,12 @@ To take a new design system release: `pnpm add https://ds.glitchful.dev/pkg/ds-c
 
 ## Deploy
 
-This repo builds the image and glitchful-dev/home-lab runs it, under home-lab's
-`docs/08-app-image-standard.md`.
+This repo builds the image and glitchful-dev/cloud-lab runs it.
 
-1. Merge to `master`. `.github/workflows/image.yml` builds `ghcr.io/glitchful-dev/site-chess-kn-puzzle`,
-   tagged with the commit SHA, and prints the full reference in the run summary.
-2. In home-lab, put that reference on the `image:` line of `apps/site-chess-kn-puzzle/compose.yaml`
-   and merge. All three servers pick it up within about 5 minutes.
+1. Merge to `master`. `.github/workflows/image.yml` builds the image, tagged with the commit SHA, pushes it
+   to a private registry and prints `<sha>@<digest>` in the run summary.
+2. In cloud-lab, set that as `newTag` in `apps/chess-kn-puzzle/kustomization.yaml` and merge. It's live
+   within about 2 minutes.
 
 The image is static-web-server running as `65534` on port 8080, configured by `sws.toml`. Everything
 is served `no-cache`, `/healthz` answers `ok`, and missing paths are real 404s.
